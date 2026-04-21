@@ -38,7 +38,7 @@ export function NutritionCard({ onOpen }: NutritionCardProps) {
           value={pct(todayMacros.protein, t.protein)}
           size={64}
           strokeWidth={7}
-          color="blue"
+          color="green"
           label={`${Math.round(todayMacros.protein)}/${t.protein}g P`}
         />
         <CircularProgress

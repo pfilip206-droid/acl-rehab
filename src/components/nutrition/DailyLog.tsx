@@ -43,13 +43,15 @@ export function DailyLog() {
         <div className="space-y-4">
           {entriesBySection.map(({ id, label, entries }) => (
             <div key={id}>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2">
+              <h4 className="text-xs font-semibold uppercase tracking-apple-wide text-text-secondary mb-2">
                 {label}
               </h4>
               {entries.length === 0 ? (
-                <p className="text-xs text-gray-400 pl-1">—</p>
+                <p className="text-xs font-normal text-text-secondary opacity-60 pl-1">
+                  —
+                </p>
               ) : (
-                <ul className="divide-y divide-gray-100">
+                <ul className="divide-y divide-separator">
                   {entries.map((entry) => (
                     <EntryRow
                       key={entry.id}
@@ -80,12 +82,12 @@ function EntryRow({
   const food = foods.find((f) => f.id === entry.foodId);
   const m = macrosForEntry(entry, foods);
   return (
-    <li className="py-2 flex items-center justify-between gap-2">
+    <li className="py-2.5 flex items-center justify-between gap-2">
       <div className="min-w-0">
-        <div className="text-sm font-medium text-gray-900 truncate">
+        <div className="text-sm font-semibold text-text-primary truncate tracking-apple-tight">
           {food?.name ?? 'Unknown food'}
         </div>
-        <div className="text-xs text-gray-500">
+        <div className="text-xs font-normal text-text-secondary tabular-nums">
           {entry.portionGrams}g · {Math.round(m.calories)} kcal · P{' '}
           {m.protein.toFixed(1)}
         </div>
@@ -94,9 +96,9 @@ function EntryRow({
         type="button"
         aria-label="Remove entry"
         onClick={onRemove}
-        className="p-2 rounded-lg hover:bg-gray-100"
+        className="p-2 rounded-full hover:bg-bg-tertiary"
       >
-        <TrashIcon className="h-4 w-4 stroke-gray-500" />
+        <TrashIcon className="h-4 w-4 stroke-text-secondary" />
       </button>
     </li>
   );

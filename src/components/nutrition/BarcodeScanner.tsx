@@ -79,7 +79,7 @@ export function BarcodeScanner({ open, onClose, onResolved }: BarcodeScannerProp
       }
     >
       <div className="space-y-3">
-        <div className="aspect-video bg-black rounded-lg overflow-hidden">
+        <div className="aspect-video bg-black rounded-2xl overflow-hidden">
           <video
             ref={videoRef}
             className="w-full h-full object-cover"
@@ -105,7 +105,7 @@ export function BarcodeScanner({ open, onClose, onResolved }: BarcodeScannerProp
             {lookupError ?? 'Try again or use manual entry.'}
           </Banner>
         )}
-        <p className="text-xs text-gray-500">
+        <p className="text-xs font-normal text-text-secondary">
           Hold the product's barcode inside the frame. Results are cached so
           re-scans work offline.
         </p>

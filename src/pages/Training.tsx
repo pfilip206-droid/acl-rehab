@@ -14,11 +14,13 @@ const TABS: { id: Tab; label: string }[] = [
 export function Training() {
   const [tab, setTab] = useState<Tab>('plan');
   return (
-    <div className="px-4 pt-5 pb-24 max-w-xl mx-auto space-y-4">
-      <h1 className="text-xl font-semibold text-gray-900">Training</h1>
+    <div className="px-4 pt-5 pb-28 max-w-xl mx-auto space-y-4">
+      <h1 className="text-2xl font-bold text-text-primary tracking-apple-tight">
+        Training
+      </h1>
       <div
         role="tablist"
-        className="flex gap-1 p-1 bg-gray-100 rounded-xl text-sm"
+        className="flex gap-1 p-1 bg-bg-tertiary rounded-[10px] text-sm"
       >
         {TABS.map((t) => (
           <button
@@ -27,8 +29,10 @@ export function Training() {
             role="tab"
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
-            className={`flex-1 py-1.5 rounded-lg font-medium transition-colors ${
-              tab === t.id ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500'
+            className={`flex-1 py-1.5 rounded-[8px] font-semibold tracking-apple-tight transition-colors ${
+              tab === t.id
+                ? 'bg-bg-secondary text-text-primary'
+                : 'text-text-secondary'
             }`}
           >
             {t.label}

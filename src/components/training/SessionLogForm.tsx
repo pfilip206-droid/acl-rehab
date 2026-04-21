@@ -176,18 +176,18 @@ export function SessionLogForm({
         </Field>
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-medium text-gray-600">Exercises</span>
+            <span className="text-xs font-normal text-text-secondary">Exercises</span>
             <button
               type="button"
               onClick={addExercise}
-              className="inline-flex items-center gap-1 text-xs text-blue-600 font-medium"
+              className="inline-flex items-center gap-1 text-xs text-accent font-semibold"
             >
-              <PlusIcon className="h-4 w-4 stroke-blue-600" /> Add
+              <PlusIcon className="h-4 w-4 stroke-accent" /> Add
             </button>
           </div>
           <div className="space-y-2">
             {exercises.map((e, i) => (
-              <div key={i} className="rounded-lg border border-gray-100 p-2.5 space-y-2">
+              <div key={i} className="rounded-2xl border border-separator p-3 space-y-2">
                 <div className="flex items-start gap-2">
                   <TextInput
                     placeholder="Exercise name"
@@ -198,9 +198,9 @@ export function SessionLogForm({
                     type="button"
                     aria-label="Remove exercise"
                     onClick={() => removeExercise(i)}
-                    className="p-2 rounded-lg hover:bg-gray-100 shrink-0"
+                    className="p-2 rounded-full hover:bg-bg-secondary shrink-0"
                   >
-                    <TrashIcon className="h-4 w-4 stroke-gray-500" />
+                    <TrashIcon className="h-4 w-4 stroke-text-secondary" />
                   </button>
                 </div>
                 <div className="grid grid-cols-3 gap-2">

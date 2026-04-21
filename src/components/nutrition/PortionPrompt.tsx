@@ -75,8 +75,10 @@ export function PortionPrompt({
     >
       <div className="space-y-3">
         <div>
-          <div className="text-sm font-medium text-gray-900">{food.name}</div>
-          <div className="text-xs text-gray-500">
+          <div className="text-sm font-semibold text-text-primary tracking-apple-tight">
+            {food.name}
+          </div>
+          <div className="text-xs font-normal text-text-secondary tabular-nums">
             Per 100g: {Math.round(food.kcalPer100g)} kcal · P{' '}
             {food.proteinPer100g.toFixed(1)} · C{' '}
             {food.carbsPer100g.toFixed(1)} · F {food.fatPer100g.toFixed(1)}
@@ -99,30 +101,38 @@ export function PortionPrompt({
             <option value="snacks">Snacks</option>
           </Select>
         </Field>
-        <div className="rounded-lg bg-gray-50 p-3 text-xs text-gray-700 grid grid-cols-4 gap-2 text-center">
+        <div className="rounded-2xl bg-bg-tertiary p-3 text-xs grid grid-cols-4 gap-2 text-center">
           <div>
-            <div className="font-semibold tabular-nums">
+            <div className="font-extrabold tabular-nums text-text-primary">
               {Math.round(preview.kcal)}
             </div>
-            <div className="text-gray-400">kcal</div>
+            <div className="text-[10px] uppercase tracking-apple-wide font-semibold text-text-secondary mt-0.5">
+              kcal
+            </div>
           </div>
           <div>
-            <div className="font-semibold tabular-nums text-blue-600">
+            <div className="font-extrabold tabular-nums text-accent">
               {preview.protein.toFixed(1)}
             </div>
-            <div className="text-gray-400">P</div>
+            <div className="text-[10px] uppercase tracking-apple-wide font-semibold text-text-secondary mt-0.5">
+              P
+            </div>
           </div>
           <div>
-            <div className="font-semibold tabular-nums text-amber-600">
+            <div className="font-extrabold tabular-nums text-accent-teal">
               {preview.carbs.toFixed(1)}
             </div>
-            <div className="text-gray-400">C</div>
+            <div className="text-[10px] uppercase tracking-apple-wide font-semibold text-text-secondary mt-0.5">
+              C
+            </div>
           </div>
           <div>
-            <div className="font-semibold tabular-nums text-purple-600">
+            <div className="font-extrabold tabular-nums text-accent-orange">
               {preview.fat.toFixed(1)}
             </div>
-            <div className="text-gray-400">F</div>
+            <div className="text-[10px] uppercase tracking-apple-wide font-semibold text-text-secondary mt-0.5">
+              F
+            </div>
           </div>
         </div>
       </div>

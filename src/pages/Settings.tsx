@@ -77,11 +77,13 @@ export function Settings({ onBack }: SettingsProps) {
           type="button"
           aria-label="Back"
           onClick={onBack}
-          className="p-1 rounded-lg hover:bg-gray-100"
+          className="p-1.5 rounded-full hover:bg-bg-tertiary"
         >
-          <ChevronLeftIcon className="h-5 w-5 stroke-gray-500" />
+          <ChevronLeftIcon className="h-5 w-5 stroke-text-secondary" />
         </button>
-        <h1 className="text-xl font-semibold text-gray-900">Settings</h1>
+        <h1 className="text-2xl font-bold text-text-primary tracking-apple-tight">
+          Settings
+        </h1>
       </div>
 
       <Card>
@@ -169,7 +171,7 @@ export function Settings({ onBack }: SettingsProps) {
         <div className="space-y-3">
           {DAY_KEYS.map((dk) => (
             <div key={dk}>
-              <div className="text-xs font-semibold text-gray-600 mb-1.5">
+              <div className="text-xs font-semibold uppercase tracking-apple-wide text-text-secondary mb-1.5">
                 {DAY_LABELS[dk]}
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -180,10 +182,10 @@ export function Settings({ onBack }: SettingsProps) {
                       key={st}
                       type="button"
                       onClick={() => toggleTemplateEntry(dk, st)}
-                      className={`text-[11px] px-2 py-1 rounded-md font-medium transition-colors ${
+                      className={`text-[11px] px-2.5 py-1 rounded-full font-semibold tracking-apple-tight transition-colors ${
                         on
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                          ? 'bg-accent text-white'
+                          : 'bg-bg-tertiary text-text-secondary hover:brightness-95'
                       }`}
                     >
                       {SESSION_TYPE_LABELS[st]}

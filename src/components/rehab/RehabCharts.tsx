@@ -63,18 +63,18 @@ export function RehabCharts() {
         <div className="h-40">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={last30}>
-              <CartesianGrid stroke="#f3f4f6" vertical={false} />
-              <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#9ca3af' }} />
+              <CartesianGrid stroke="var(--border)" vertical={false} />
+              <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'var(--text-secondary)' }} />
               <YAxis
                 domain={[0, 10]}
-                tick={{ fontSize: 10, fill: '#9ca3af' }}
+                tick={{ fontSize: 10, fill: 'var(--text-secondary)' }}
                 width={22}
               />
               <Tooltip />
               <Line
                 type="monotone"
                 dataKey="pain"
-                stroke="#dc2626"
+                stroke="var(--destructive)"
                 strokeWidth={2}
                 dot={{ r: 2 }}
                 connectNulls
@@ -89,23 +89,23 @@ export function RehabCharts() {
         <div className="h-40">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={last30}>
-              <CartesianGrid stroke="#f3f4f6" vertical={false} />
-              <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#9ca3af' }} />
+              <CartesianGrid stroke="var(--border)" vertical={false} />
+              <XAxis dataKey="date" tick={{ fontSize: 10, fill: 'var(--text-secondary)' }} />
               <YAxis
                 domain={[0, 140]}
-                tick={{ fontSize: 10, fill: '#9ca3af' }}
+                tick={{ fontSize: 10, fill: 'var(--text-secondary)' }}
                 width={28}
               />
               <ReferenceLine
                 y={ROM_GOAL_DEGREES}
-                stroke="#16a34a"
+                stroke="var(--accent)"
                 strokeDasharray="3 3"
               />
               <Tooltip />
               <Line
                 type="monotone"
                 dataKey="rom"
-                stroke="#2563eb"
+                stroke="var(--accent-teal)"
                 strokeWidth={2}
                 dot={{ r: 2 }}
                 connectNulls
@@ -122,10 +122,10 @@ export function RehabCharts() {
             <BarChart data={weekly}>
               <CartesianGrid stroke="#f3f4f6" vertical={false} />
               <XAxis dataKey="week" tick={{ fontSize: 10, fill: '#9ca3af' }} />
-              <YAxis tick={{ fontSize: 10, fill: '#9ca3af' }} width={22} />
+              <YAxis tick={{ fontSize: 10, fill: 'var(--text-secondary)' }} width={22} />
               <Tooltip />
-              <Bar dataKey="planned" fill="#e5e7eb" />
-              <Bar dataKey="completed" fill="#2563eb" />
+              <Bar dataKey="planned" fill="var(--bg-tertiary)" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="completed" fill="var(--accent)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

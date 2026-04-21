@@ -25,6 +25,7 @@ export function WeeklyAverages() {
   }, [nutrition.log, nutrition.foods]);
 
   const t = profile.targets;
+  const proteinReached = t.protein > 0 && avg.protein >= t.protein * 0.9;
 
   return (
     <Card>
@@ -35,19 +36,19 @@ export function WeeklyAverages() {
           label="Protein"
           value={avg.protein.toFixed(0)}
           target={t.protein}
-          color="text-blue-600"
+          color={proteinReached ? 'text-accent' : 'text-text-primary'}
         />
         <Cell
           label="Carbs"
           value={avg.carbs.toFixed(0)}
           target={t.carbs}
-          color="text-amber-600"
+          color="text-text-primary"
         />
         <Cell
           label="Fat"
           value={avg.fat.toFixed(0)}
           target={t.fat}
-          color="text-purple-600"
+          color="text-text-primary"
         />
       </div>
     </Card>
@@ -67,13 +68,19 @@ function Cell({
 }) {
   return (
     <div>
-      <div className={`text-lg font-semibold tabular-nums ${color ?? 'text-gray-900'}`}>
+      <div
+        className={`text-lg font-extrabold tabular-nums tracking-apple-tight ${
+          color ?? 'text-text-primary'
+        }`}
+      >
         {value}
       </div>
-      <div className="text-[10px] uppercase tracking-wider text-gray-500">
+      <div className="text-[10px] uppercase tracking-apple-wide font-semibold text-text-secondary mt-0.5">
         {label}
       </div>
-      <div className="text-[10px] text-gray-400">target {target}</div>
+      <div className="text-[10px] font-normal text-text-secondary opacity-70 tabular-nums">
+        target {target}
+      </div>
     </div>
   );
 }

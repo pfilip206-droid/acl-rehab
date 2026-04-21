@@ -39,8 +39,10 @@ export function Nutrition() {
   };
 
   return (
-    <div className="px-4 pt-5 pb-24 max-w-xl mx-auto space-y-4">
-      <h1 className="text-xl font-semibold text-gray-900">Nutrition</h1>
+    <div className="px-4 pt-5 pb-28 max-w-xl mx-auto space-y-4">
+      <h1 className="text-2xl font-bold text-text-primary tracking-apple-tight">
+        Nutrition
+      </h1>
 
       <div className="grid grid-cols-3 gap-2">
         <Button
@@ -49,8 +51,8 @@ export function Nutrition() {
           onClick={() => setScannerOpen(true)}
           className="flex-col h-16"
         >
-          <BarcodeIcon className="h-5 w-5 stroke-gray-700" />
-          <span className="text-xs">Scan</span>
+          <BarcodeIcon className="h-5 w-5 stroke-text-primary" />
+          <span className="text-xs font-semibold">Scan</span>
         </Button>
         <Button
           variant="secondary"
@@ -58,8 +60,8 @@ export function Nutrition() {
           onClick={() => setSearchOpen(true)}
           className="flex-col h-16"
         >
-          <SearchIcon className="h-5 w-5 stroke-gray-700" />
-          <span className="text-xs">Search</span>
+          <SearchIcon className="h-5 w-5 stroke-text-primary" />
+          <span className="text-xs font-semibold">Search</span>
         </Button>
         <Button
           variant="secondary"
@@ -70,8 +72,8 @@ export function Nutrition() {
           }}
           className="flex-col h-16"
         >
-          <PencilIcon className="h-5 w-5 stroke-gray-700" />
-          <span className="text-xs">Manual</span>
+          <PencilIcon className="h-5 w-5 stroke-text-primary" />
+          <span className="text-xs font-semibold">Manual</span>
         </Button>
       </div>
 
@@ -83,7 +85,7 @@ export function Nutrition() {
         type="button"
         onClick={() => setSearchOpen(true)}
         aria-label="Quick add"
-        className="fixed bottom-20 right-4 h-12 w-12 rounded-full bg-blue-600 text-white shadow-lg flex items-center justify-center hover:bg-blue-700"
+        className="fixed bottom-24 right-4 h-14 w-14 rounded-full bg-accent text-white flex items-center justify-center hover:brightness-95 active:brightness-90 transition-[filter]"
       >
         <PlusIcon className="h-6 w-6 stroke-white" />
       </button>

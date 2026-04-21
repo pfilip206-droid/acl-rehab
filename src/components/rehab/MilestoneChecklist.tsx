@@ -40,20 +40,22 @@ export function MilestoneChecklist() {
                 type="button"
                 onClick={() => toggle(m.id)}
                 aria-pressed={done}
-                className="w-full flex items-center gap-3 text-left px-3 py-2 rounded-lg border border-gray-100 hover:bg-gray-50"
+                className="w-full flex items-center gap-3 text-left px-3 py-2.5 rounded-xl hover:bg-bg-tertiary transition-colors"
               >
                 <span
-                  className={`h-5 w-5 rounded-md border flex items-center justify-center ${
+                  className={`h-6 w-6 rounded-full flex items-center justify-center transition-colors ${
                     done
-                      ? 'bg-green-600 border-green-600'
-                      : 'bg-white border-gray-300'
+                      ? 'bg-accent'
+                      : 'bg-bg-tertiary border border-separator'
                   }`}
                 >
                   {done && <CheckIcon className="h-4 w-4 stroke-white" />}
                 </span>
                 <span
-                  className={`text-sm flex-1 ${
-                    done ? 'line-through text-gray-400' : 'text-gray-800'
+                  className={`text-sm flex-1 tracking-apple-tight ${
+                    done
+                      ? 'line-through text-text-secondary'
+                      : 'text-text-primary'
                   }`}
                 >
                   {m.label}

@@ -22,7 +22,7 @@ export default function App() {
 
   return (
     <AppProvider>
-      <div className="min-h-screen bg-white text-gray-900">
+      <div className="min-h-screen bg-bg-primary text-text-primary antialiased">
         <AnimatePresence mode="wait">
           <motion.div key={activeKey} {...PAGE_TRANSITION}>
             {showSettings ? (

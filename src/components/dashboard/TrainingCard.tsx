@@ -36,13 +36,15 @@ export function TrainingCard({ onOpen }: TrainingCardProps) {
         subtitle={`${completedSessionsToday} / ${plannedSessionsToday} done`}
       />
       {plannedList.length === 0 ? (
-        <p className="text-sm text-gray-500">Rest day — no sessions planned.</p>
+        <p className="text-sm font-normal text-text-secondary">
+          Rest day — no sessions planned.
+        </p>
       ) : (
         <div className="flex flex-wrap gap-1.5 mb-3">
           {plannedList.map((t, i) => (
             <span
               key={`${t}-${i}`}
-              className="text-[11px] px-2 py-1 rounded-md bg-blue-50 text-blue-700 font-medium"
+              className="text-[11px] px-2.5 py-1 rounded-full bg-bg-tertiary text-text-primary font-semibold tracking-apple-tight"
             >
               {SESSION_TYPE_LABELS[t]}
             </span>
@@ -53,7 +55,7 @@ export function TrainingCard({ onOpen }: TrainingCardProps) {
         <CircularProgress
           value={todayPct}
           size={72}
-          color="blue"
+          color="green"
           label={`Today · ${Math.round(todayLoad)}`}
         />
         <CircularProgress

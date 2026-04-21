@@ -38,7 +38,7 @@ export function FoodSearch({
     >
       <div className="space-y-3">
         <div className="relative">
-          <SearchIcon className="h-4 w-4 stroke-gray-400 absolute top-3 left-3" />
+          <SearchIcon className="h-4 w-4 stroke-text-secondary absolute top-1/2 -translate-y-1/2 left-3" />
           <TextInput
             className="pl-9"
             placeholder="Search your foods"
@@ -58,7 +58,7 @@ export function FoodSearch({
             }
           />
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="divide-y divide-separator">
             {results.map((f) => (
               <li key={f.id}>
                 <button
@@ -66,10 +66,10 @@ export function FoodSearch({
                   onClick={() => onSelect(f)}
                   className="w-full text-left py-2.5"
                 >
-                  <div className="text-sm font-medium text-gray-900 truncate">
+                  <div className="text-sm font-semibold text-text-primary truncate tracking-apple-tight">
                     {f.name}
                   </div>
-                  <div className="text-xs text-gray-500">
+                  <div className="text-xs font-normal text-text-secondary tabular-nums">
                     {Math.round(f.kcalPer100g)} kcal · P{' '}
                     {f.proteinPer100g.toFixed(1)} · C{' '}
                     {f.carbsPer100g.toFixed(1)} · F {f.fatPer100g.toFixed(1)}

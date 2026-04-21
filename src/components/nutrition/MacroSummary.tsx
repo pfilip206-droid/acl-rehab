@@ -41,7 +41,7 @@ export function MacroSummary() {
             value={pct(todayMacros.protein, t.protein)}
             size={56}
             strokeWidth={6}
-            color="blue"
+            color="green"
             label={`${Math.round(todayMacros.protein)}/${t.protein}g P`}
           />
           <CircularProgress

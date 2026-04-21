@@ -42,7 +42,7 @@ export function WeeklyOverview() {
         <CircularProgress
           value={(rehabWeek / TOTAL_REHAB_WEEKS) * 100}
           size={96}
-          color="blue"
+          color="green"
           label={`Week ${rehabWeek}/${TOTAL_REHAB_WEEKS}`}
         />
       </div>
@@ -68,10 +68,10 @@ export function WeeklyOverview() {
           return (
             <span
               key={p.id}
-              className={`text-[10px] px-2 py-1 rounded-md font-medium ${
+              className={`text-[10px] px-2.5 py-1 rounded-full font-semibold tracking-apple-tight ${
                 active
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-100 text-gray-600'
+                  ? 'bg-accent text-white'
+                  : 'bg-bg-tertiary text-text-secondary'
               }`}
             >
               W{p.startWeek}-{p.endWeek}
@@ -86,11 +86,15 @@ export function WeeklyOverview() {
 function Stat({ label, value, suffix }: { label: string; value: string; suffix?: string }) {
   return (
     <div>
-      <div className="text-lg font-semibold text-gray-900 tabular-nums">
+      <div className="text-lg font-extrabold text-text-primary tabular-nums tracking-apple-tight">
         {value}
-        {suffix && <span className="text-xs text-gray-500 ml-0.5">{suffix}</span>}
+        {suffix && (
+          <span className="text-xs font-normal text-text-secondary ml-0.5">
+            {suffix}
+          </span>
+        )}
       </div>
-      <div className="text-[10px] uppercase tracking-wider text-gray-500">
+      <div className="text-[10px] uppercase tracking-apple-wide text-text-secondary font-semibold mt-0.5">
         {label}
       </div>
     </div>

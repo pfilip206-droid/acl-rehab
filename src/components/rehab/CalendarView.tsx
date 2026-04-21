@@ -62,9 +62,9 @@ export function CalendarView() {
               onClick={() =>
                 setCursor((d) => new Date(d.getFullYear(), d.getMonth() - 1, 1))
               }
-              className="p-1 rounded hover:bg-gray-100"
+              className="p-1.5 rounded-full hover:bg-bg-tertiary"
             >
-              <ChevronLeftIcon className="h-5 w-5 stroke-gray-500" />
+              <ChevronLeftIcon className="h-5 w-5 stroke-text-secondary" />
             </button>
             <button
               type="button"
@@ -72,14 +72,14 @@ export function CalendarView() {
               onClick={() =>
                 setCursor((d) => new Date(d.getFullYear(), d.getMonth() + 1, 1))
               }
-              className="p-1 rounded hover:bg-gray-100"
+              className="p-1.5 rounded-full hover:bg-bg-tertiary"
             >
-              <ChevronRightIcon className="h-5 w-5 stroke-gray-500" />
+              <ChevronRightIcon className="h-5 w-5 stroke-text-secondary" />
             </button>
           </div>
         }
       />
-      <div className="grid grid-cols-7 gap-1 text-[10px] text-gray-500 font-medium uppercase mb-1">
+      <div className="grid grid-cols-7 gap-1 text-[10px] font-semibold uppercase tracking-apple-wide text-text-secondary mb-1">
         {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((l, i) => (
           <div key={i} className="text-center py-1">
             {l}
@@ -92,10 +92,10 @@ export function CalendarView() {
           const dotColor = !c
             ? 'bg-transparent'
             : c.swelling === 'significant' || c.pain >= 7
-            ? 'bg-red-500'
+            ? 'bg-destructive'
             : c.pain >= 4
-            ? 'bg-amber-500'
-            : 'bg-green-500';
+            ? 'bg-accent-orange'
+            : 'bg-accent';
           const isToday = key === todayKeyStr;
           const isSelected = key === selected;
           return (
@@ -103,15 +103,17 @@ export function CalendarView() {
               key={key}
               type="button"
               onClick={() => setSelected(key)}
-              className={`aspect-square rounded-lg text-xs flex flex-col items-center justify-center gap-0.5 border transition-colors ${
+              className={`aspect-square rounded-xl text-xs font-semibold tabular-nums flex flex-col items-center justify-center gap-0.5 transition-colors ${
                 isSelected
-                  ? 'border-blue-500 bg-blue-50'
+                  ? 'bg-accent text-white'
                   : isToday
-                  ? 'border-blue-200'
-                  : 'border-transparent'
-              } ${inMonth ? 'text-gray-900' : 'text-gray-300'}`}
+                  ? 'bg-bg-tertiary text-text-primary'
+                  : inMonth
+                  ? 'text-text-primary hover:bg-bg-tertiary'
+                  : 'text-text-secondary opacity-40'
+              }`}
             >
-              <span className="tabular-nums">{date.getDate()}</span>
+              <span>{date.getDate()}</span>
               <span
                 className={`h-1.5 w-1.5 rounded-full ${dotColor}`}
                 aria-hidden
@@ -121,22 +123,22 @@ export function CalendarView() {
         })}
       </div>
       {selected && (
-        <div className="mt-3 p-3 rounded-lg bg-gray-50 border border-gray-100 text-sm">
+        <div className="mt-3 p-3 rounded-xl bg-bg-tertiary text-sm">
           {selectedCheckIn ? (
             <div className="space-y-1">
-              <div className="font-medium text-gray-900">
+              <div className="font-semibold text-text-primary tracking-apple-tight">
                 {selected}
               </div>
-              <div className="text-gray-600">
+              <div className="text-text-secondary">
                 Pain {selectedCheckIn.pain}/10 · ROM {selectedCheckIn.rom}° ·{' '}
                 {selectedCheckIn.swelling} swelling · {selectedCheckIn.stability}
               </div>
               {selectedCheckIn.notes && (
-                <p className="text-gray-500 text-xs">{selectedCheckIn.notes}</p>
+                <p className="text-text-secondary text-xs">{selectedCheckIn.notes}</p>
               )}
             </div>
           ) : (
-            <div className="text-gray-500">
+            <div className="text-text-secondary">
               No check-in logged for {selected}.
             </div>
           )}

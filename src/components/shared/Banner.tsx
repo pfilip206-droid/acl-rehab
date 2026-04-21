@@ -3,10 +3,10 @@ import type { ReactNode } from 'react';
 type Tone = 'info' | 'warning' | 'danger' | 'success';
 
 const STYLES: Record<Tone, string> = {
-  info: 'bg-blue-50 border-blue-200 text-blue-900',
-  warning: 'bg-amber-50 border-amber-200 text-amber-900',
-  danger: 'bg-red-50 border-red-200 text-red-900',
-  success: 'bg-green-50 border-green-200 text-green-900',
+  info: 'bg-bg-tertiary text-text-primary',
+  warning: 'bg-bg-tertiary text-accent-orange',
+  danger: 'bg-bg-tertiary text-destructive',
+  success: 'bg-accent-light text-accent',
 };
 
 interface BannerProps {
@@ -19,10 +19,10 @@ export function Banner({ tone = 'info', title, children }: BannerProps) {
   return (
     <div
       role="status"
-      className={`rounded-xl border px-3 py-2.5 text-sm ${STYLES[tone]}`}
+      className={`rounded-2xl px-4 py-3 text-sm ${STYLES[tone]}`}
     >
-      {title && <div className="font-semibold mb-0.5">{title}</div>}
-      <div className="leading-snug">{children}</div>
+      {title && <div className="font-semibold mb-0.5 tracking-apple-tight">{title}</div>}
+      <div className="leading-snug text-text-secondary">{children}</div>
     </div>
   );
 }

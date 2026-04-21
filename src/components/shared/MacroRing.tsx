@@ -24,9 +24,9 @@ export function MacroRing({
   const pC = total === 0 ? 0 : carbsKcal / total;
   const pF = total === 0 ? 0 : fatKcal / total;
   const segments = [
-    { color: '#2563eb', length: pP },
-    { color: '#f59e0b', length: pC },
-    { color: '#a855f7', length: pF },
+    { color: 'var(--accent)', length: pP },
+    { color: 'var(--accent-teal)', length: pC },
+    { color: 'var(--accent-orange)', length: pF },
   ];
   let offset = 0;
   return (
@@ -37,7 +37,7 @@ export function MacroRing({
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="#f3f4f6"
+          stroke="var(--bg-tertiary)"
           strokeWidth={stroke}
         />
         {segments.map((seg, i) => {
@@ -63,10 +63,10 @@ export function MacroRing({
         })}
       </svg>
       <div className="absolute flex flex-col items-center">
-        <span className="text-lg font-semibold text-gray-900 tabular-nums">
+        <span className="text-xl font-extrabold text-text-primary tabular-nums tracking-apple-tight">
           {caloriesLabel ?? `${Math.round(total / 4)}`}
         </span>
-        <span className="text-[10px] uppercase tracking-wider text-gray-500">
+        <span className="text-[10px] uppercase tracking-apple-wide text-text-secondary font-semibold mt-0.5">
           kcal
         </span>
       </div>

@@ -52,7 +52,7 @@ export function WeeklyPlan() {
         title="This week"
         action={
           <Button size="sm" variant="secondary" onClick={addAdhoc}>
-            <PlusIcon className="h-4 w-4 stroke-gray-700" />
+            <PlusIcon className="h-4 w-4 stroke-text-primary" />
             Add
           </Button>
         }
@@ -69,25 +69,25 @@ export function WeeklyPlan() {
           return (
             <div
               key={dk}
-              className={`rounded-xl border p-3 ${
-                isToday ? 'border-blue-300 bg-blue-50/40' : 'border-gray-100'
+              className={`rounded-2xl p-3 ${
+                isToday ? 'bg-accent-light' : 'bg-bg-tertiary/50'
               }`}
             >
               <div className="flex items-center justify-between mb-2">
-                <div className="font-medium text-gray-800 text-sm">
+                <div className="font-semibold text-text-primary text-sm tracking-apple-tight">
                   {DAY_SHORT[dk]}{' '}
-                  <span className="text-xs text-gray-400">
+                  <span className="text-xs font-normal text-text-secondary tabular-nums">
                     {new Date(date).getDate()}
                   </span>
                 </div>
                 {isToday && (
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-600">
+                  <span className="text-[10px] font-semibold uppercase tracking-apple-wide text-accent">
                     Today
                   </span>
                 )}
               </div>
               {planned.length === 0 && adhoc.length === 0 && (
-                <p className="text-xs text-gray-400">Rest day</p>
+                <p className="text-xs font-normal text-text-secondary">Rest day</p>
               )}
               <div className="space-y-2">
                 {planned.map((t, i) => {

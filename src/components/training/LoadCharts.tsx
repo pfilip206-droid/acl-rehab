@@ -42,11 +42,11 @@ export function LoadCharts() {
         <div className="h-40">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={weeks}>
-              <CartesianGrid stroke="#f3f4f6" vertical={false} />
-              <XAxis dataKey="week" tick={{ fontSize: 10, fill: '#9ca3af' }} />
-              <YAxis tick={{ fontSize: 10, fill: '#9ca3af' }} width={32} />
+              <CartesianGrid stroke="var(--border)" vertical={false} />
+              <XAxis dataKey="week" tick={{ fontSize: 10, fill: 'var(--text-secondary)' }} />
+              <YAxis tick={{ fontSize: 10, fill: 'var(--text-secondary)' }} width={32} />
               <Tooltip />
-              <Bar dataKey="load" fill="#2563eb" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="load" fill="var(--accent)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -71,7 +71,7 @@ export function LoadCharts() {
         </div>
         {aggregates.acwrValue !== null &&
           aggregates.acwrValue > SMART_NUDGE_THRESHOLDS.acwrWarning && (
-            <p className="text-xs text-red-600 mt-3">
+            <p className="text-xs font-semibold text-destructive mt-3">
               Acute:Chronic ratio above 1.3 — injury risk zone.
             </p>
           )}
@@ -92,13 +92,13 @@ function Stat({
   return (
     <div>
       <div
-        className={`text-lg font-semibold tabular-nums ${
-          warn ? 'text-red-600' : 'text-gray-900'
+        className={`text-lg font-extrabold tabular-nums tracking-apple-tight ${
+          warn ? 'text-destructive' : 'text-text-primary'
         }`}
       >
         {value}
       </div>
-      <div className="text-[10px] uppercase tracking-wider text-gray-500">
+      <div className="text-[10px] uppercase tracking-apple-wide font-semibold text-text-secondary mt-0.5">
         {label}
       </div>
     </div>

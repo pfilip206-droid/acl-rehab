@@ -116,7 +116,7 @@ export function DailyCheckIn() {
             {todays ? 'Update check-in' : 'Save check-in'}
           </Button>
           {saved && (
-            <span className="text-xs text-green-600 font-medium">Saved</span>
+            <span className="text-xs text-accent font-semibold">Saved</span>
           )}
         </div>
       </div>

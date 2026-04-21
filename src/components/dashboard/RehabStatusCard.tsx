@@ -18,8 +18,11 @@ export function RehabStatusCard({ onOpen }: RehabStatusCardProps) {
         title="Rehab progress"
         subtitle={rehabPhase.label}
         action={
-          <span className="text-xs text-gray-500">
-            Week <span className="font-semibold text-gray-900">{rehabWeek}</span>{' '}
+          <span className="text-xs font-normal text-text-secondary">
+            Week{' '}
+            <span className="font-extrabold text-text-primary tabular-nums">
+              {rehabWeek}
+            </span>{' '}
             / {TOTAL_REHAB_WEEKS}
           </span>
         }
@@ -28,15 +31,15 @@ export function RehabStatusCard({ onOpen }: RehabStatusCardProps) {
         <CircularProgress
           value={percent}
           size={96}
-          color="blue"
+          color="green"
           label={`Week ${rehabWeek}/${TOTAL_REHAB_WEEKS}`}
         />
       </div>
       <div className="mt-3 flex items-center justify-between">
-        <span className="text-xs text-gray-500">Today's check-in</span>
+        <span className="text-xs font-normal text-text-secondary">Today's check-in</span>
         <span
-          className={`text-xs font-medium ${
-            hasCheckInToday ? 'text-green-600' : 'text-amber-600'
+          className={`text-xs font-semibold ${
+            hasCheckInToday ? 'text-accent' : 'text-accent-orange'
           }`}
         >
           {hasCheckInToday ? 'Completed' : 'Pending'}

@@ -19,10 +19,10 @@ const ICON: Record<SessionType, string> = {
 };
 
 const STATUS_STYLES: Record<string, string> = {
-  completed: 'bg-green-50 border-green-200',
-  skipped: 'bg-gray-50 border-gray-200 opacity-70',
-  modified: 'bg-amber-50 border-amber-200',
-  planned: 'bg-white border-gray-200',
+  completed: 'bg-bg-secondary',
+  skipped: 'bg-bg-secondary opacity-60',
+  modified: 'bg-bg-secondary',
+  planned: 'bg-bg-secondary',
 };
 
 export function SessionCard({
@@ -35,21 +35,21 @@ export function SessionCard({
     <button
       type="button"
       onClick={onClick}
-      className={`w-full flex items-center gap-3 p-3 rounded-xl border text-left transition-colors hover:border-blue-300 ${STATUS_STYLES[status]}`}
+      className={`w-full flex items-center gap-3 p-3 rounded-2xl border border-separator text-left transition-colors hover:bg-bg-tertiary ${STATUS_STYLES[status]}`}
     >
-      <div className="h-10 w-10 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center text-xs font-semibold">
+      <div className="h-10 w-10 rounded-xl bg-bg-tertiary text-text-primary flex items-center justify-center text-xs font-semibold">
         {ICON[type]}
       </div>
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-medium text-gray-900 truncate">
+        <div className="text-sm font-semibold text-text-primary truncate tracking-apple-tight">
           {SESSION_TYPE_LABELS[type]}
         </div>
-        <div className="text-xs text-gray-500 capitalize">
+        <div className="text-xs font-normal text-text-secondary capitalize">
           {durationLabel ?? status}
         </div>
       </div>
       {status === 'completed' && (
-        <CheckIcon className="h-5 w-5 stroke-green-600" />
+        <CheckIcon className="h-5 w-5 stroke-accent" />
       )}
     </button>
   );

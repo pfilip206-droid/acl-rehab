@@ -18,7 +18,7 @@ export function BottomNav({ active, onChange }: BottomNavProps) {
   return (
     <nav
       aria-label="Primary"
-      className="fixed bottom-0 inset-x-0 z-40 border-t border-gray-200 bg-white/95 backdrop-blur"
+      className="fixed bottom-0 inset-x-0 z-40 border-t border-separator bg-bg-secondary/80 backdrop-blur-xl"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
     >
       <ul className="mx-auto max-w-xl grid grid-cols-4">
@@ -31,11 +31,17 @@ export function BottomNav({ active, onChange }: BottomNavProps) {
                 onClick={() => onChange(id)}
                 aria-current={isActive ? 'page' : undefined}
                 aria-label={label}
-                className={`w-full flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium transition-colors ${
-                  isActive ? 'text-blue-600' : 'text-gray-400'
+                className={`w-full flex flex-col items-center gap-1 py-2.5 text-xs transition-colors ${
+                  isActive
+                    ? 'text-accent font-semibold'
+                    : 'text-text-secondary font-normal'
                 }`}
               >
-                <Icon className={`h-6 w-6 ${isActive ? 'stroke-blue-600' : 'stroke-gray-400'}`} />
+                <Icon
+                  className={`h-6 w-6 ${
+                    isActive ? 'stroke-accent' : 'stroke-text-secondary'
+                  }`}
+                />
                 <span>{label}</span>
               </button>
             </li>

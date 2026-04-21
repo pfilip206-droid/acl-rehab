@@ -10,22 +10,25 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700 disabled:bg-blue-300',
+  primary:
+    'bg-accent text-white hover:brightness-95 active:brightness-90 disabled:opacity-40',
   secondary:
-    'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 disabled:text-gray-400',
-  ghost: 'bg-transparent text-gray-600 hover:bg-gray-100',
-  danger: 'bg-red-50 text-red-700 hover:bg-red-100',
+    'bg-bg-tertiary text-text-primary hover:brightness-95 active:brightness-90 disabled:opacity-40',
+  ghost:
+    'bg-transparent text-text-secondary hover:bg-bg-tertiary',
+  danger:
+    'bg-bg-tertiary text-destructive hover:brightness-95 active:brightness-90',
 };
 
 const SIZES: Record<Size, string> = {
-  sm: 'px-3 py-1.5 text-sm rounded-lg',
-  md: 'px-4 py-2 text-sm rounded-xl',
-  lg: 'px-5 py-3 text-base rounded-xl',
+  sm: 'px-3 h-9 text-sm rounded-[10px]',
+  md: 'px-4 h-11 text-sm rounded-[12px]',
+  lg: 'px-5 h-[50px] text-base rounded-[14px]',
 };
 
 export function Button({
   variant = 'primary',
-  size = 'md',
+  size = 'lg',
   className = '',
   children,
   ...rest
@@ -34,7 +37,7 @@ export function Button({
     <button
       type="button"
       {...rest}
-      className={`inline-flex items-center justify-center gap-2 font-medium transition-colors disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-semibold tracking-apple-tight transition-[filter,background,color] disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${className}`}
     >
       {children}
     </button>

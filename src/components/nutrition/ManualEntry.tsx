@@ -58,7 +58,7 @@ export function ManualEntry({ open, onClose, onCreated, initial }: ManualEntryPr
         </div>
       }
     >
-      <p className="text-xs text-gray-500 mb-3">
+      <p className="text-xs font-normal text-text-secondary mb-3">
         Enter values per 100g. The food is saved for one-tap re-add.
       </p>
       <div className="space-y-3">

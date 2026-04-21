@@ -5,7 +5,7 @@ import { useApp } from '@/context/AppContext';
 export function ComplianceBar() {
   const { aggregates } = useApp();
   const { weeklyCompliance: wc, streak } = aggregates;
-  const color = wc.percent >= 80 ? 'green' : wc.percent >= 50 ? 'blue' : 'amber';
+  const color = wc.percent >= 80 ? 'green' : wc.percent >= 50 ? 'gray' : 'amber';
   return (
     <Card>
       <SectionHeader

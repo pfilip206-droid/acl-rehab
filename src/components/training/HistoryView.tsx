@@ -49,7 +49,7 @@ export function HistoryView() {
           description="Log a session from the weekly plan and it will show up here."
         />
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="divide-y divide-separator">
           {sessions.map((s) => (
             <li key={s.id}>
               <button
@@ -61,25 +61,25 @@ export function HistoryView() {
                 className="w-full text-left py-3 flex items-center justify-between gap-3"
               >
                 <div className="min-w-0">
-                  <div className="text-sm font-medium text-gray-900">
+                  <div className="text-sm font-semibold text-text-primary tracking-apple-tight">
                     {SESSION_TYPE_LABELS[s.type]}
                   </div>
-                  <div className="text-xs text-gray-500">
+                  <div className="text-xs font-normal text-text-secondary tabular-nums">
                     {s.date} · {s.duration} min · RPE {s.rpe}
                   </div>
                   {s.notes && (
-                    <div className="text-xs text-gray-400 truncate mt-0.5">
+                    <div className="text-xs font-normal text-text-secondary truncate mt-0.5 opacity-70">
                       {s.notes}
                     </div>
                   )}
                 </div>
                 <span
-                  className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
+                  className={`text-[10px] px-2.5 py-1 rounded-full font-semibold tracking-apple-tight ${
                     s.status === 'completed'
-                      ? 'bg-green-100 text-green-700'
+                      ? 'bg-accent-light text-accent'
                       : s.status === 'skipped'
-                      ? 'bg-gray-100 text-gray-500'
-                      : 'bg-amber-100 text-amber-700'
+                      ? 'bg-bg-tertiary text-text-secondary'
+                      : 'bg-bg-tertiary text-accent-orange'
                   }`}
                 >
                   {s.status}

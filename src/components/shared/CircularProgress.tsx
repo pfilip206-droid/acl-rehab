@@ -17,26 +17,26 @@ interface CircularProgressProps {
 }
 
 const STROKE_COLOR: Record<CircularProgressColor, string> = {
-  blue: '#2563eb',
-  amber: '#f59e0b',
-  purple: '#a855f7',
-  gray: '#374151',
-  green: '#16a34a',
-  red: '#ef4444',
+  blue: 'var(--accent-teal)',
+  amber: 'var(--accent-orange)',
+  purple: 'var(--accent-teal)',
+  gray: 'var(--text-secondary)',
+  green: 'var(--accent)',
+  red: 'var(--destructive)',
 };
 
 export function CircularProgress({
   value,
   size = 80,
   strokeWidth = 8,
-  color = 'blue',
+  color = 'green',
   label,
 }: CircularProgressProps) {
   const clamped = Math.max(0, Math.min(100, value));
   const radius = size / 2 - strokeWidth / 2;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference * (1 - clamped / 100);
-  const percentFontSize = Math.max(10, Math.round(size * 0.22));
+  const percentFontSize = Math.max(10, Math.round(size * 0.24));
   const labelFontSize = Math.max(9, Math.round(size * 0.12));
 
   return (
@@ -60,7 +60,7 @@ export function CircularProgress({
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke="#e5e7eb"
+            stroke="var(--bg-tertiary)"
             strokeWidth={strokeWidth}
           />
           <motion.circle
@@ -78,7 +78,7 @@ export function CircularProgress({
           />
         </svg>
         <div
-          className="absolute inset-0 flex items-center justify-center font-semibold text-gray-900 tabular-nums"
+          className="absolute inset-0 flex items-center justify-center font-extrabold text-text-primary tabular-nums tracking-apple-tight"
           style={{ fontSize: percentFontSize }}
         >
           {Math.round(clamped)}%
@@ -86,7 +86,7 @@ export function CircularProgress({
       </div>
       {label && (
         <div
-          className="mt-1 text-gray-600 text-center tabular-nums"
+          className="mt-1.5 text-text-secondary text-center tabular-nums"
           style={{ fontSize: labelFontSize }}
         >
           {label}

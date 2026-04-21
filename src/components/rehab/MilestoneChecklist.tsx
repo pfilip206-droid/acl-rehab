@@ -1,0 +1,61 @@
+import { Card, SectionHeader } from '../shared/Card';
+import { useApp } from '@/context/AppContext';
+import { CheckIcon } from '../shared/Icons';
+
+export function MilestoneChecklist() {
+  const { profile, setProfile, aggregates } = useApp();
+  const phase = aggregates.rehabPhase;
+  const phaseMilestones = profile.milestones.filter((m) => m.phase === phase.id);
+
+  const toggle = (id: string) => {
+    setProfile((prev) => ({
+      ...prev,
+      milestones: prev.milestones.map((m) =>
+        m.id === id
+          ? { ...m, completedAt: m.completedAt ? undefined : Date.now() }
+          : m,
+      ),
+    }));
+  };
+
+  return (
+    <Card>
+      <SectionHeader
+        title="Phase milestones"
+        subtitle={phase.label}
+      />
+      <ul className="space-y-2">
+        {phaseMilestones.map((m) => {
+          const done = Boolean(m.completedAt);
+          return (
+            <li key={m.id}>
+              <button
+                type="button"
+                onClick={() => toggle(m.id)}
+                aria-pressed={done}
+                className="w-full flex items-center gap-3 text-left px-3 py-2 rounded-lg border border-gray-100 hover:bg-gray-50"
+              >
+                <span
+                  className={`h-5 w-5 rounded-md border flex items-center justify-center ${
+                    done
+                      ? 'bg-green-600 border-green-600'
+                      : 'bg-white border-gray-300'
+                  }`}
+                >
+                  {done && <CheckIcon className="h-4 w-4 stroke-white" />}
+                </span>
+                <span
+                  className={`text-sm flex-1 ${
+                    done ? 'line-through text-gray-400' : 'text-gray-800'
+                  }`}
+                >
+                  {m.label}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </Card>
+  );
+}

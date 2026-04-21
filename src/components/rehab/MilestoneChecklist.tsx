@@ -1,13 +1,17 @@
 import { Card, SectionHeader } from '../shared/Card';
 import { useApp } from '@/context/AppContext';
 import { CheckIcon } from '../shared/Icons';
+import { useConfetti } from '@/hooks/useConfetti';
 
 export function MilestoneChecklist() {
   const { profile, setProfile, aggregates } = useApp();
   const phase = aggregates.rehabPhase;
   const phaseMilestones = profile.milestones.filter((m) => m.phase === phase.id);
+  const fireConfetti = useConfetti();
 
   const toggle = (id: string) => {
+    const current = profile.milestones.find((m) => m.id === id);
+    const wasDone = Boolean(current?.completedAt);
     setProfile((prev) => ({
       ...prev,
       milestones: prev.milestones.map((m) =>
@@ -16,6 +20,9 @@ export function MilestoneChecklist() {
           : m,
       ),
     }));
+    if (!wasDone) {
+      fireConfetti();
+    }
   };
 
   return (

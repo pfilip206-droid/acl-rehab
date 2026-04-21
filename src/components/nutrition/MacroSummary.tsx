@@ -1,7 +1,12 @@
 import { Card, SectionHeader } from '../shared/Card';
-import { ProgressBar } from '../shared/ProgressBar';
+import { CircularProgress } from '../shared/CircularProgress';
 import { MacroRing } from '../shared/MacroRing';
 import { useApp } from '@/context/AppContext';
+
+function pct(v: number, max: number) {
+  if (max <= 0) return 0;
+  return (v / max) * 100;
+}
 
 export function MacroSummary() {
   const { aggregates } = useApp();
@@ -24,38 +29,34 @@ export function MacroSummary() {
           fat={todayMacros.fat}
           caloriesLabel={`${Math.round(todayMacros.calories)}`}
         />
-        <div className="flex-1 space-y-2">
-          <ProgressBar
-            label="Calories"
-            rightLabel={`${Math.round(todayMacros.calories)} / ${t.calories}`}
-            value={todayMacros.calories}
-            max={t.calories}
+        <div className="flex-1 grid grid-cols-2 gap-3 justify-items-center">
+          <CircularProgress
+            value={pct(todayMacros.calories, t.calories)}
+            size={56}
+            strokeWidth={6}
             color="gray"
-            height="sm"
+            label={`${Math.round(todayMacros.calories)}/${t.calories} kcal`}
           />
-          <ProgressBar
-            label="Protein"
-            rightLabel={`${Math.round(todayMacros.protein)} / ${t.protein} g`}
-            value={todayMacros.protein}
-            max={t.protein}
+          <CircularProgress
+            value={pct(todayMacros.protein, t.protein)}
+            size={56}
+            strokeWidth={6}
             color="blue"
-            height="sm"
+            label={`${Math.round(todayMacros.protein)}/${t.protein}g P`}
           />
-          <ProgressBar
-            label="Carbs"
-            rightLabel={`${Math.round(todayMacros.carbs)} / ${t.carbs} g`}
-            value={todayMacros.carbs}
-            max={t.carbs}
+          <CircularProgress
+            value={pct(todayMacros.carbs, t.carbs)}
+            size={56}
+            strokeWidth={6}
             color="amber"
-            height="sm"
+            label={`${Math.round(todayMacros.carbs)}/${t.carbs}g C`}
           />
-          <ProgressBar
-            label="Fat"
-            rightLabel={`${Math.round(todayMacros.fat)} / ${t.fat} g`}
-            value={todayMacros.fat}
-            max={t.fat}
+          <CircularProgress
+            value={pct(todayMacros.fat, t.fat)}
+            size={56}
+            strokeWidth={6}
             color="purple"
-            height="sm"
+            label={`${Math.round(todayMacros.fat)}/${t.fat}g F`}
           />
         </div>
       </div>

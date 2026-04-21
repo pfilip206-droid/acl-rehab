@@ -1,5 +1,5 @@
 import { Card, SectionHeader } from '../shared/Card';
-import { ProgressBar } from '../shared/ProgressBar';
+import { CircularProgress } from '../shared/CircularProgress';
 import { useApp } from '@/context/AppContext';
 import { SESSION_TYPE_LABELS } from '@/constants';
 import { toDateKey, addDays } from '@/utils/date';
@@ -19,7 +19,6 @@ export function TrainingCard({ onOpen }: TrainingCardProps) {
   } = aggregates;
   const plannedList = profile.weeklyTemplate[plannedToday] ?? [];
 
-  // 7-day avg load
   let sum = 0;
   for (let i = 1; i <= 7; i += 1) {
     const d = addDays(new Date(), -i);
@@ -27,6 +26,8 @@ export function TrainingCard({ onOpen }: TrainingCardProps) {
   }
   const avg7 = Math.round(sum / 7);
   const maxBar = Math.max(todayLoad, avg7, 100);
+  const todayPct = (todayLoad / maxBar) * 100;
+  const avgPct = (avg7 / maxBar) * 100;
 
   return (
     <Card className="cursor-pointer" onClick={onOpen}>
@@ -48,22 +49,18 @@ export function TrainingCard({ onOpen }: TrainingCardProps) {
           ))}
         </div>
       )}
-      <div className="space-y-2">
-        <ProgressBar
-          label="Today's load"
-          rightLabel={`${Math.round(todayLoad)}`}
-          value={todayLoad}
-          max={maxBar}
+      <div className="grid grid-cols-2 gap-3 justify-items-center">
+        <CircularProgress
+          value={todayPct}
+          size={72}
           color="blue"
-          height="sm"
+          label={`Today · ${Math.round(todayLoad)}`}
         />
-        <ProgressBar
-          label="7-day avg"
-          rightLabel={`${avg7}`}
-          value={avg7}
-          max={maxBar}
+        <CircularProgress
+          value={avgPct}
+          size={72}
           color="gray"
-          height="sm"
+          label={`7-day avg · ${avg7}`}
         />
       </div>
     </Card>

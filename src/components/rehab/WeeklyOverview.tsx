@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Card, SectionHeader } from '../shared/Card';
-import { ProgressBar } from '../shared/ProgressBar';
+import { CircularProgress } from '../shared/CircularProgress';
 import { useApp } from '@/context/AppContext';
 import { REHAB_PHASES, TOTAL_REHAB_WEEKS } from '@/constants';
 import { addDays, startOfWeek, toDateKey } from '@/utils/date';
@@ -38,8 +38,13 @@ export function WeeklyOverview() {
         title={`Week ${rehabWeek} of ${TOTAL_REHAB_WEEKS}`}
         subtitle={rehabPhase.label}
       />
-      <div className="mb-4">
-        <ProgressBar value={rehabWeek} max={TOTAL_REHAB_WEEKS} color="blue" />
+      <div className="mb-4 flex justify-center">
+        <CircularProgress
+          value={(rehabWeek / TOTAL_REHAB_WEEKS) * 100}
+          size={96}
+          color="blue"
+          label={`Week ${rehabWeek}/${TOTAL_REHAB_WEEKS}`}
+        />
       </div>
       <div className="grid grid-cols-3 gap-3 text-center">
         <Stat

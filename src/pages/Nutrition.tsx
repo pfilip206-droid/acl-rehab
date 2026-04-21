@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useApp } from '@/context/AppContext';
+import { useConfetti } from '@/hooks/useConfetti';
 import { MacroSummary } from '../components/nutrition/MacroSummary';
 import { DailyLog } from '../components/nutrition/DailyLog';
 import { WeeklyAverages } from '../components/nutrition/WeeklyAverages';
@@ -16,6 +18,19 @@ export function Nutrition() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [portionFood, setPortionFood] = useState<FoodItem | null>(null);
   const [manualInitial, setManualInitial] = useState<{ name?: string }>({});
+
+  const { aggregates } = useApp();
+  const fireConfetti = useConfetti();
+  const proteinTarget = aggregates.adjustedTargets.targets.protein;
+  const proteinReached =
+    proteinTarget > 0 && aggregates.todayMacros.protein >= proteinTarget;
+  const wasReachedRef = useRef(proteinReached);
+  useEffect(() => {
+    if (proteinReached && !wasReachedRef.current) {
+      fireConfetti({ origin: { y: 0.3 } });
+    }
+    wasReachedRef.current = proteinReached;
+  }, [proteinReached, fireConfetti]);
 
   const promptPortion = (food: FoodItem) => {
     setPortionFood(food);

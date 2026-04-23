@@ -1,5 +1,6 @@
 import { Card, SectionHeader } from '../shared/Card';
 import { CircularProgress } from '../shared/CircularProgress';
+import { PhaseIllustration } from '../shared/Illustrations';
 import { useApp } from '@/context/AppContext';
 import { TOTAL_REHAB_WEEKS } from '@/constants';
 
@@ -27,7 +28,8 @@ export function RehabStatusCard({ onOpen }: RehabStatusCardProps) {
           </span>
         }
       />
-      <div className="flex items-center justify-center py-2">
+      <div className="flex items-center justify-center gap-4 py-2">
+        <PhaseIllustration phaseId={rehabPhase.id} className="h-20 w-20 shrink-0" />
         <CircularProgress
           value={percent}
           size={96}

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { EmptyClipboardIllustration } from './Illustrations';
 
 interface EmptyStateProps {
   title: string;
@@ -9,7 +10,7 @@ interface EmptyStateProps {
 export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
     <div className="text-center py-8 px-4">
-      <div className="mx-auto h-10 w-10 rounded-full bg-bg-tertiary mb-3" aria-hidden />
+      <EmptyClipboardIllustration className="mx-auto h-20 w-20 mb-3" />
       <h3 className="text-sm font-semibold text-text-primary tracking-apple-tight">
         {title}
       </h3>

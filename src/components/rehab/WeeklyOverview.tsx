@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Card, SectionHeader } from '../shared/Card';
 import { CircularProgress } from '../shared/CircularProgress';
+import { PhaseIllustration } from '../shared/Illustrations';
 import { useApp } from '@/context/AppContext';
 import { REHAB_PHASES, TOTAL_REHAB_WEEKS } from '@/constants';
 import { addDays, startOfWeek, toDateKey } from '@/utils/date';
@@ -38,7 +39,8 @@ export function WeeklyOverview() {
         title={`Week ${rehabWeek} of ${TOTAL_REHAB_WEEKS}`}
         subtitle={rehabPhase.label}
       />
-      <div className="mb-4 flex justify-center">
+      <div className="mb-4 flex items-center justify-center gap-4">
+        <PhaseIllustration phaseId={rehabPhase.id} className="h-24 w-24 shrink-0" />
         <CircularProgress
           value={(rehabWeek / TOTAL_REHAB_WEEKS) * 100}
           size={96}

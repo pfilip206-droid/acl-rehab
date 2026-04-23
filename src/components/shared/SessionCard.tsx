@@ -1,6 +1,7 @@
 import type { SessionType, SessionStatus } from '@/types';
 import { SESSION_TYPE_LABELS } from '@/constants';
 import { CheckIcon } from './Icons';
+import { ACTIVITY_ILLUSTRATIONS } from './Illustrations';
 
 interface SessionCardProps {
   type: SessionType;
@@ -8,15 +9,6 @@ interface SessionCardProps {
   durationLabel?: string;
   onClick?: () => void;
 }
-
-const ICON: Record<SessionType, string> = {
-  rehab: 'RH',
-  gym_upper: 'UP',
-  gym_lower: 'LO',
-  jogging: 'JG',
-  cycling: 'CY',
-  football: 'FB',
-};
 
 const STATUS_STYLES: Record<string, string> = {
   completed: 'bg-bg-secondary',
@@ -31,15 +23,14 @@ export function SessionCard({
   durationLabel,
   onClick,
 }: SessionCardProps) {
+  const Illustration = ACTIVITY_ILLUSTRATIONS[type];
   return (
     <button
       type="button"
       onClick={onClick}
       className={`w-full flex items-center gap-3 p-3 rounded-2xl border border-separator text-left transition-colors hover:bg-bg-tertiary ${STATUS_STYLES[status]}`}
     >
-      <div className="h-10 w-10 rounded-xl bg-bg-tertiary text-text-primary flex items-center justify-center text-xs font-semibold">
-        {ICON[type]}
-      </div>
+      <Illustration className="h-11 w-11 shrink-0 rounded-xl" />
       <div className="flex-1 min-w-0">
         <div className="text-sm font-semibold text-text-primary truncate tracking-apple-tight">
           {SESSION_TYPE_LABELS[type]}

@@ -2,6 +2,7 @@ import { useApp } from '@/context/AppContext';
 import { formatLongDate, greetingForHour } from '@/utils/date';
 import { SettingsIcon } from '../components/shared/Icons';
 import { SectionLabel } from '../components/shared/Card';
+import { DashboardHero } from '../components/shared/Illustrations';
 import { RehabStatusCard } from '../components/dashboard/RehabStatusCard';
 import { TrainingCard } from '../components/dashboard/TrainingCard';
 import { NutritionCard } from '../components/dashboard/NutritionCard';
@@ -39,6 +40,8 @@ export function Dashboard({ onNavigate, onOpenSettings }: DashboardProps) {
           <SettingsIcon className="h-5 w-5 stroke-text-secondary" />
         </button>
       </header>
+
+      <DashboardHero className="w-full h-28 rounded-3xl mb-2" />
 
       <SectionLabel>Today</SectionLabel>
       <div className="space-y-2">
